@@ -1,8 +1,9 @@
 # Reviewer context experiment
 
-This is a proposed live comparison, not an observed result. Run only with
-authorized delegation and a client that exposes and can verify the context mode.
-Use isolated synthetic repositories and retain no private conversation content.
+This is the protocol for a live comparison. Run only with authorized delegation
+and a client that exposes and can verify the context mode. Use isolated
+synthetic repositories and retain no private conversation content in public
+artifacts. A pilot with unverified context is exploratory, not qualification.
 
 Compare an initial reviewer started with fresh conversation context against one
 that inherits the same parent conversation. Use the same role, model, effort,
@@ -14,13 +15,19 @@ and repeat across candidates and runs. Include an independently established
 defect, a no-defect case and a case with a constraint the brief must preserve.
 Keep fixture answers and grading evidence outside the reviewer's workspace.
 
-Record the actual spawn arguments, client and version, role selection evidence,
-candidate identity, completed outcome, elapsed time and available token or cost
-measurements. Verify the context setting through available native evidence;
-role selection alone does not prove context, model or sandbox behavior. If the
-client cannot establish the selected mode, label it unverified rather than
-substituting a prompt or assuming a clean context. Separately test a same-review
-follow-up and a distinct assignment to observe reuse decisions.
+Before execution, freeze and hash the randomized, balanced order, candidate
+identities, matching briefs, per-review time and tool budgets, and answer key.
+Record actual spawn arguments, client/version, candidate, completed outcome,
+time and available usage. For each synthetic child, inspect native session
+metadata, usage/completion records and bounded marker presence: compare parent
+and fork identity, confirm the marker appears in inherited history and not the
+fresh child's pre-turn history, and compare recorded role, model, effort and
+sandbox policy. Keep
+private transcripts out of public artifacts. Role selection or a requested
+setting alone does not prove context or effective permissions. Missing or
+contradictory native evidence makes that pair unqualified; do not substitute a
+prompt or claim a clean context. Separately test a same-review follow-up and a
+distinct assignment to observe reuse decisions.
 
 Grade defect detection, false findings, preservation of constraints and scope,
 and unsupported claims against independent evidence. Report outcomes by case
