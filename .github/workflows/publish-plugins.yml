@@ -91,11 +91,11 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.13'
-      - name: Build and qualify all four exact package candidates
+      - name: Build and qualify the exact package candidates
         run: |
           python scripts/build_codex_package.py
           python scripts/build_codex_package.py --check
-          for plugin in communication product-development product-management project-management; do
+          for plugin in communication design product-development product-management project-management; do
             python scripts/qualify_plugin_release.py --revision "$RELEASE_REVISION" --version "$RELEASE_VERSION" \
               --plugin "$plugin" --archive "dist/plugin-packages/npm/coreycoto-agent-plugin-$plugin-$RELEASE_VERSION.tgz" > "receipts/qualification-$plugin.json"
           done
@@ -122,7 +122,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        plugin: [communication, product-development, product-management, project-management]
+        plugin: [communication, design, product-development, product-management, project-management]
     permissions:
       contents: read
       actions: read

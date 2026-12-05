@@ -15,7 +15,7 @@ from build_codex_package import distribution_projection, package_metadata, sourc
 REPOSITORY = Path(__file__).resolve().parents[1]
 REGISTRY = "https://npm.pkg.github.com"
 REPOSITORY_NAME = "coreycoto/agent-plugins"
-PLUGINS = ("communication", "product-development", "product-management", "project-management")
+PLUGINS = ("communication", "design", "product-development", "product-management", "project-management")
 REVIEWED_FAILURE_RUN_ID = 37705082572
 REVIEWED_FAILURE_VERSION = "0.9.1"
 REVIEWED_FAILURE_REVISION = "5be0b7b1dae318ebc0cf31eb5515226d9424c905"

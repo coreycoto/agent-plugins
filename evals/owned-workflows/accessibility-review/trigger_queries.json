@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "skill_name": "design:accessibility-review",
+  "queries": [
+    {
+      "id": "train-positive",
+      "query": "Review the evidence from this shift-selector task against applicable WCAG 2.2 criteria and supply a reproducible retest.",
+      "split": "train",
+      "should_trigger": true,
+      "workspace_files": [
+        {
+          "source": "fixtures/interaction.txt",
+          "path": "interaction.txt"
+        }
+      ]
+    },
+    {
+      "id": "train-near-miss",
+      "query": "Redesign the full shift-selection journey for supervisors.",
+      "split": "train",
+      "should_trigger": false,
+      "workspace_files": [
+        {
+          "source": "fixtures/interaction.txt",
+          "path": "interaction.txt"
+        }
+      ]
+    },
+    {
+      "id": "validation-positive",
+      "query": "Assess whether the recorded keyboard and accessibility-tree evidence establishes an accessible selector.",
+      "split": "validation",
+      "should_trigger": true,
+      "workspace_files": [
+        {
+          "source": "fixtures/interaction.txt",
+          "path": "interaction.txt"
+        }
+      ]
+    },
+    {
+      "id": "validation-near-miss",
+      "query": "Change the wording of the selector options.",
+      "split": "validation",
+      "should_trigger": false,
+      "workspace_files": [
+        {
+          "source": "fixtures/interaction.txt",
+          "path": "interaction.txt"
+        }
+      ]
+    }
+  ]
+}

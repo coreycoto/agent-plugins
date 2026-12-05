@@ -1,7 +1,7 @@
 # Evidence-based Codex workflow hooks
 
 This guide describes the optional workflow record and advisory skill routes
-bundled with all four public plugins. Product Development and Project
+bundled with the four workflow-enabled plugins. Design ships skills only. Product Development and Project
 Management also have selected routes that may nominate their own specialist
 roles. Hooks capture deterministic facts and nominate a route. They do not load
 a skill, spawn an agent, authorize an action, or replace the parent agent's

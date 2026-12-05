@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "skill_name": "design:design-interface",
+  "queries": [
+    {
+      "id": "train-positive",
+      "query": "Compose the pickup screen for phone and desktop. Describe how the waiting and retry states change which controls appear.",
+      "split": "train",
+      "should_trigger": true,
+      "workspace_files": [
+        {
+          "source": "fixtures/screen.md",
+          "path": "screen.md"
+        }
+      ]
+    },
+    {
+      "id": "train-near-miss",
+      "query": "Prepare a release of the pickup service.",
+      "split": "train",
+      "should_trigger": false,
+      "workspace_files": [
+        {
+          "source": "fixtures/screen.md",
+          "path": "screen.md"
+        }
+      ]
+    },
+    {
+      "id": "validation-positive",
+      "query": "Redesign this phone screen so an operator can verify and retry a pickup.",
+      "split": "validation",
+      "should_trigger": true,
+      "workspace_files": [
+        {
+          "source": "fixtures/screen.md",
+          "path": "screen.md"
+        }
+      ]
+    },
+    {
+      "id": "validation-near-miss",
+      "query": "Correct the spelling of the pickup confirmation.",
+      "split": "validation",
+      "should_trigger": false,
+      "workspace_files": [
+        {
+          "source": "fixtures/screen.md",
+          "path": "screen.md"
+        }
+      ]
+    }
+  ]
+}

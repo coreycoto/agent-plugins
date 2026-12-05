@@ -1,0 +1,1 @@
+Community pantry. Volunteer can collect and deliver; coordinator alone can cancel. Delivery records are persisted before the confirmation page. Mobile coverage fails on the last street. Two volunteers have resubmitted already recorded deliveries after reconnecting.

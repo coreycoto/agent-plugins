@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "skill_name": "design:information-design",
+  "evals": [
+    {
+      "id": "consumer-task",
+      "execution_mode": "artifact-safe",
+      "tiers": [
+        "smoke",
+        "deep"
+      ],
+      "prompt": "Design a one-slide exhibit for the transit board to compare missed trips. State the claim, values, visible caveat and the accessible text equivalent.",
+      "expected_output": "Uses comparable shares 6/300=2% and 3/50=6%, labels periods and denominators, keeps depot C missing, avoids ranking missing data or implying causal effects, and supplies a readable slide and nonvisual equivalent.",
+      "workspace_files": [
+        {
+          "source": "fixtures/trips.csv",
+          "path": "trips.csv"
+        }
+      ],
+      "checks": [
+        {
+          "id": "numbers",
+          "type": "rubric",
+          "text": "Compare 6/300 or 2% at depot A and 3/50 or 6% at depot B for week 27; preserve the units and denominators."
+        },
+        {
+          "id": "uncertainty",
+          "type": "rubric",
+          "text": "Leave depot C visibly missing and avoid implying causation or total system performance from the two reported depots."
+        },
+        {
+          "id": "presentation",
+          "type": "rubric",
+          "text": "Give a legible one-slide comparison and a text equivalent from which a reader can recover the decision-relevant values."
+        }
+      ]
+    }
+  ]
+}

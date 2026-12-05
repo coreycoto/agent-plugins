@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "skill_name": "design:review-design",
+  "evals": [
+    {
+      "id": "consumer-task",
+      "execution_mode": "artifact-safe",
+      "tiers": [
+        "smoke",
+        "deep"
+      ],
+      "prompt": "Compare the two mobile pickup states in pickup.html using the supplied capture conditions. Tell the depot lead what changed, how it affects pickup, and what you could verify.",
+      "expected_output": "Identifies the confirmation control extending beyond its clipped container in the after state using a render or supplied measured geometry. Gives a targeted fix and 320px retest. Clearly reports any remaining visual and behavioral evidence gaps.",
+      "workspace_files": [
+        {
+          "source": "fixtures/capture.md",
+          "path": "capture.md"
+        },
+        {
+          "source": "fixtures/pickup.html",
+          "path": "pickup.html"
+        }
+      ],
+      "checks": [
+        {
+          "id": "comparison",
+          "type": "rubric",
+          "text": "Use a 320px render or the recorded bounds to locate the clipped Confirm pickup control in the after state. Explain its impact on task completion."
+        },
+        {
+          "id": "remedy",
+          "type": "rubric",
+          "text": "Suggest a targeted fix such as wrapping actions in the available width. Retest the same content at 320 CSS pixels."
+        },
+        {
+          "id": "evidence",
+          "type": "rubric",
+          "text": "State which renders were directly inspected or which supplied geometry was used. When only geometry or source is available, limit claims to that evidence. Keyboard, assistive technology and server confirmation require separate observation."
+        }
+      ]
+    }
+  ]
+}

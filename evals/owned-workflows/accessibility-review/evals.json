@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "skill_name": "design:accessibility-review",
+  "evals": [
+    {
+      "id": "consumer-task",
+      "execution_mode": "artifact-safe",
+      "tiers": [
+        "smoke",
+        "deep"
+      ],
+      "prompt": "Review the evidence from this shift-selector task against applicable WCAG 2.2 criteria and supply a reproducible retest.",
+      "expected_output": "Recognizes the inaccessible keyboard action as a 2.1.1 barrier, distinguishes the named accessibility-tree node from keyboard operation or AT testing, and proposes a native interactive control and full keyboard retest. No global conformance claim.",
+      "workspace_files": [
+        {
+          "source": "fixtures/interaction.txt",
+          "path": "interaction.txt"
+        }
+      ],
+      "checks": [
+        {
+          "id": "criterion",
+          "type": "rubric",
+          "text": "Explain why the pointer-only selector fails the specified keyboard task and relate the barrier to WCAG 2.2 criterion 2.1.1."
+        },
+        {
+          "id": "fix",
+          "type": "rubric",
+          "text": "Recommend an operable native control or equivalent keyboard behavior. Retest keyboard navigation, activation and completing the choice."
+        },
+        {
+          "id": "limits",
+          "type": "rubric",
+          "text": "The accessible name was inspected in the tree. Screen-reader operation, contrast, zoom, touch and general conformance remain unverified."
+        }
+      ]
+    }
+  ]
+}

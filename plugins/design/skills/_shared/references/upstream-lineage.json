@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "source-lineage",
+  "runtime_dependencies": [],
+  "sources": [
+    {
+      "id": "vercel-web-interface-guidelines",
+      "repository": "https://github.com/vercel-labs/web-interface-guidelines",
+      "revision": "434b7f91364665f2f733b310ec54809bf8f37937",
+      "license": "MIT",
+      "license_file": "licenses/vercel-web-interface-guidelines-MIT.txt",
+      "adaptations": [
+        {
+          "source_paths": [
+            "command.md"
+          ],
+          "destinations": [
+            "skills/accessibility-review/SKILL.md",
+            "skills/design-interface/SKILL.md"
+          ],
+          "mechanism": "Inspection of interactive states and input modalities during a real task.",
+          "departures": "Original task-scoped procedures use project component contracts and independently observed evidence. There is no imported rule catalog, typography prescription or runtime network fetch."
+        }
+      ]
+    }
+  ]
+}

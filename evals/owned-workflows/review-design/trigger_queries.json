@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "skill_name": "design:review-design",
+  "queries": [
+    {
+      "id": "train-positive",
+      "query": "Compare the two mobile pickup states in pickup.html using the supplied capture conditions. Tell the depot lead what changed, how it affects pickup, and what you could verify.",
+      "split": "train",
+      "should_trigger": true,
+      "workspace_files": [
+        {
+          "source": "fixtures/capture.md",
+          "path": "capture.md"
+        },
+        {
+          "source": "fixtures/pickup.html",
+          "path": "pickup.html"
+        }
+      ]
+    },
+    {
+      "id": "train-near-miss",
+      "query": "Audit the SQL that stores pickup receipts.",
+      "split": "train",
+      "should_trigger": false,
+      "workspace_files": [
+        {
+          "source": "fixtures/capture.md",
+          "path": "capture.md"
+        },
+        {
+          "source": "fixtures/pickup.html",
+          "path": "pickup.html"
+        }
+      ]
+    },
+    {
+      "id": "validation-positive",
+      "query": "Critique the rendered mobile pickup states and identify the change obstructing pickup.",
+      "split": "validation",
+      "should_trigger": true,
+      "workspace_files": [
+        {
+          "source": "fixtures/capture.md",
+          "path": "capture.md"
+        },
+        {
+          "source": "fixtures/pickup.html",
+          "path": "pickup.html"
+        }
+      ]
+    },
+    {
+      "id": "validation-near-miss",
+      "query": "Summarize the PR description without inspecting the product.",
+      "split": "validation",
+      "should_trigger": false,
+      "workspace_files": [
+        {
+          "source": "fixtures/capture.md",
+          "path": "capture.md"
+        },
+        {
+          "source": "fixtures/pickup.html",
+          "path": "pickup.html"
+        }
+      ]
+    }
+  ]
+}

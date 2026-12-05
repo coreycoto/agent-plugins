@@ -126,12 +126,13 @@ uv run --locked python -m agent_plugins.agents.evals.evaluate_skill_outputs \
   --tier smoke --baseline-without-skill --no-run \
   --artifact-root "$trial_artifacts/output"
 
-uv run --locked python -m agent_plugins.agents.evals.evaluate_skill_triggers \
+uv run --locked python -c 'from agent_plugins.agents.evals.evaluate_skill_triggers import main; raise SystemExit(main())' \
   --repo-root "$public_repo" \
   --skill product-development:diagnose-problem \
   --eval-root "$public_repo/evals/owned-workflows/diagnose-problem" \
   --mode real --runs 1 --no-run \
-  --artifact-root "$trial_artifacts/trigger"
+  --artifact-root "$trial_artifacts/trigger" \
+  --json "$trial_artifacts/trigger/report.json"
 ```
 
 Select another suite by changing both `--skill` and `--eval-root`. `--no-run`

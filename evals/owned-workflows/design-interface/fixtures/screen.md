@@ -1,0 +1,1 @@
+This standalone depot tool uses native HTML and has no design package. The pickup queue shows parcel IDs up to 35 characters, station, verification status and last attempt. A station tablet is shared; a phone is used one-handed in the field. Retrying a failed verification is allowed; re-submitting an in-flight verification is not.
