@@ -37,11 +37,15 @@ OWNED_SKILLS = {
         "product-discovery", "product-prioritization", "product-requirements", "product-experiments",
     },
     "communication": {"agent-communication", "edit-prose", "write-prose"},
+    "design": {
+        "design-experience", "design-interface", "review-design", "design-system",
+        "information-design", "accessibility-review",
+    },
 }
 
 
 def test_owned_catalog_and_attribution_survive_every_distribution() -> None:
-    assert sum(len(names) for names in OWNED_SKILLS.values()) == 36
+    assert sum(len(names) for names in OWNED_SKILLS.values()) == 42
     distributions = distribution_projection()
     for plugin, expected in OWNED_SKILLS.items():
         source = REPOSITORY / "plugins" / plugin
@@ -93,6 +97,36 @@ def test_builds_are_reproducible_without_changing_authored_plugins(tmp_path: Pat
     assert not tree_matches(first, files)
 
 
+def test_design_selects_only_its_own_skills_without_integration_setup() -> None:
+    files = distribution_projection(plugin="design")
+    for format in ("portable", "codex"):
+        catalog = json.loads(files[f"{format}/.agents/plugins/marketplace.json"])
+        assert [entry["name"] for entry in catalog["plugins"]] == ["design"]
+        prefix = f"{format}/plugins/design/"
+        packaged = {path.removeprefix(prefix) for path in files if path.startswith(prefix)}
+        assert not ({"mcp.json", ".mcp.json", "skills-lock.json"} & packaged)
+        assert all(not path.startswith("com.openai/") for path in packaged)
+        metadata = json.loads(files[prefix + "package.json"])
+        assert not metadata.get("dependencies")
+
+
+@pytest.mark.parametrize("skill", sorted(OWNED_SKILLS["design"]))
+def test_design_evaluations_stage_declared_inputs_and_routing_cases(skill: str) -> None:
+    suite = REPOSITORY / "evals/owned-workflows" / skill
+    tasks = json.loads((suite / "evals.json").read_text())
+    routing = json.loads((suite / "trigger_queries.json").read_text())
+    assert tasks["skill_name"] == routing["skill_name"] == f"design:{skill}"
+    assert {(case["split"], case["should_trigger"]) for case in routing["queries"]} == {
+        (split, selected) for split in ("train", "validation") for selected in (True, False)
+    }
+    for case in tasks["evals"] + routing["queries"]:
+        for entry in case["workspace_files"]:
+            fixture = (suite / entry["source"]).resolve(strict=True)
+            assert fixture.is_relative_to(suite / "fixtures") and fixture.is_file()
+            destination = Path(entry["path"])
+            assert not destination.is_absolute() and ".." not in destination.parts
+
+
 def test_archive_contains_complete_native_package_and_independent_owned_roles() -> None:
     files = distribution_projection()
     for name in ("product-development", "project-management"):
@@ -117,7 +151,7 @@ def test_archive_contains_complete_native_package_and_independent_owned_roles() 
                     REPOSITORY / "adapters/codex_agents" / module).read_bytes()
 
 
-@pytest.mark.parametrize("plugin", ["communication", "product-development", "product-management", "project-management"])
+@pytest.mark.parametrize("plugin", sorted(OWNED_SKILLS))
 def test_real_npm_pack_preserves_hidden_manifests_and_all_bundle_files(tmp_path: Path, plugin: str) -> None:
     package = tmp_path / "plugin"
     files = projection(REPOSITORY / "plugins" / plugin)

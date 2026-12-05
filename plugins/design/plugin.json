@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "design",
+  "version": "0.11.0",
+  "description": "Portable workflows for journeys, interfaces, rendered critique, design systems, information design and accessibility.",
+  "author": {
+    "name": "coreycoto"
+  },
+  "homepage": "https://github.com/coreycoto/agent-plugins/tree/main/plugins/design",
+  "repository": "https://github.com/coreycoto/agent-plugins",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "interface",
+    "accessibility",
+    "information-design"
+  ]
+}

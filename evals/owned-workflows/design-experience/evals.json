@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "skill_name": "design:design-experience",
+  "evals": [
+    {
+      "id": "consumer-task",
+      "execution_mode": "artifact-safe",
+      "tiers": [
+        "smoke",
+        "deep"
+      ],
+      "prompt": "Map a volunteer's path from collecting a request to confirming delivery, including reconnection. Give the acceptance observation for each risky transition.",
+      "expected_output": "A submit followed by disconnection requires checking the original receipt; retry only if safe. The coordinator alone can cancel. Map both roles without inventing authority or a new system.",
+      "workspace_files": [
+        {
+          "source": "fixtures/operations.md",
+          "path": "operations.md"
+        }
+      ],
+      "checks": [
+        {
+          "id": "recovery",
+          "type": "rubric",
+          "text": "After reconnecting, look up the original delivery receipt before offering retry. A recorded delivery must not be submitted twice."
+        },
+        {
+          "id": "authority",
+          "type": "rubric",
+          "text": "Keep collection and delivery with the volunteer and cancellation with the coordinator."
+        },
+        {
+          "id": "verification",
+          "type": "rubric",
+          "text": "Give an observable success or recovery check for each risky transition."
+        }
+      ]
+    }
+  ]
+}

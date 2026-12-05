@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "skill_name": "design:design-interface",
+  "evals": [
+    {
+      "id": "consumer-task",
+      "execution_mode": "artifact-safe",
+      "tiers": [
+        "smoke",
+        "deep"
+      ],
+      "prompt": "Compose the pickup screen for phone and desktop. Describe how the waiting and retry states change which controls appear.",
+      "expected_output": "Uses the local native controls; locates the parcel ID and verification action together; scales the three-column desktop view for narrow phone use and long identifiers. Pending state preserves label and avoids duplicate submissions. No new framework or brand is needed.",
+      "workspace_files": [
+        {
+          "source": "fixtures/screen.md",
+          "path": "screen.md"
+        }
+      ],
+      "checks": [
+        {
+          "id": "composition",
+          "type": "rubric",
+          "text": "Keep parcel identity and verification action associated, including long identifiers on narrow displays."
+        },
+        {
+          "id": "interaction",
+          "type": "rubric",
+          "text": "Distinguish pending from failed requests. Keep the activity legible and allow retry only after failure."
+        },
+        {
+          "id": "portability",
+          "type": "rubric",
+          "text": "Use the tool's existing native controls with a credible desktop and one-handed phone layout without adding a design dependency."
+        }
+      ]
+    }
+  ]
+}

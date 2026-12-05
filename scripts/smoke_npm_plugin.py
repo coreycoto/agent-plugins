@@ -21,9 +21,15 @@ def qualify(codex: str, archive: Path, work: Path, scope: str) -> dict:
     with tarfile.open(archive, "r:gz") as package:
         metadata = json.load(package.extractfile("package/package.json"))
         manifest = json.load(package.extractfile("package/.codex-plugin/plugin.json"))
-        catalog = json.load(package.extractfile("package/com.openai/agents/catalog.json"))
-        hook_path = "package/" + manifest["hooks"].removeprefix("./")
-        hooks = json.load(package.extractfile(hook_path))["hooks"]
+        members = set(package.getnames())
+        catalog_path = "package/com.openai/agents/catalog.json"
+        catalog = json.load(package.extractfile(catalog_path)) if catalog_path in members else {"roles": []}
+        hooks = {}
+        if "hooks" in manifest:
+            hook_path = "package/" + manifest["hooks"].removeprefix("./")
+            hooks = json.load(package.extractfile(hook_path))["hooks"]
+        skill_bytes = {name.removeprefix("package/"): package.extractfile(name).read()
+                       for name in members if name.startswith("package/skills/")}
         role_bytes = {entry["file"]: package.extractfile("package/com.openai/agents/" + entry["file"]).read()
                       for entry in catalog["roles"]}
     plugin = manifest["name"]
@@ -71,6 +77,16 @@ Path({str(arguments)!r}).write_text(json.dumps(args))
         detail = rpc.call("plugin/read", params)["plugin"]
         expected_hooks = sum(len(row["hooks"]) for rows in hooks.values() for row in rows)
         assert len(detail["hooks"]) == expected_hooks, "Native hook inventory differs from the package."
+        if not role_bytes:
+            assert not detail.get("onboardingSkill") and not rpc.forms
+            cache = home / ".codex/plugins/cache/npm-role-qualification" / plugin / metadata["version"]
+            assert all((cache / name).read_bytes() == data for name, data in skill_bytes.items())
+            assert not (cache / "com.openai/agents").exists()
+            assert "--ignore-scripts" in json.loads(arguments.read_text())
+            return {"plugin": plugin, "package": source, "installedRoles": [],
+                    "skillsVerified": sorted(Path(name).parent.name for name in skill_bytes
+                                             if name.endswith("/SKILL.md")),
+                    "hooksDiscovered": expected_hooks, "registryAccess": "local fixture"}
         assert detail["onboardingSkill"]["name"].endswith(":manage-codex-agents")
     finally:
         rpc.close()
@@ -118,7 +134,10 @@ def main() -> int:
         receipt["codexVersion"] = subprocess.check_output([args.codex, "--version"], text=True).strip()
         with tempfile.TemporaryDirectory(prefix="codex-npm-qualification-") as temporary:
             for scope in ("user", "project"):
-                receipt["cases"].append(qualify(args.codex, args.archive, Path(temporary).resolve() / scope, scope))
+                case = qualify(args.codex, args.archive, Path(temporary).resolve() / scope, scope)
+                receipt["cases"].append(case)
+                if not case["installedRoles"]:
+                    break  # Skills-only installation has no project/user role setup.
         receipt["verified"] = True
     except Exception as error:
         receipt["failure"] = {"type": type(error).__name__, "message": str(error)}

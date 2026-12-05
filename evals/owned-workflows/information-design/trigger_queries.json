@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "skill_name": "design:information-design",
+  "queries": [
+    {
+      "id": "train-positive",
+      "query": "Design a one-slide exhibit for the transit board to compare missed trips. State the claim, values, visible caveat and the accessible text equivalent.",
+      "split": "train",
+      "should_trigger": true,
+      "workspace_files": [
+        {
+          "source": "fixtures/trips.csv",
+          "path": "trips.csv"
+        }
+      ]
+    },
+    {
+      "id": "train-near-miss",
+      "query": "Copyedit the board chair's welcome message.",
+      "split": "train",
+      "should_trigger": false,
+      "workspace_files": [
+        {
+          "source": "fixtures/trips.csv",
+          "path": "trips.csv"
+        }
+      ]
+    },
+    {
+      "id": "validation-positive",
+      "query": "Turn the trip data into a readable comparative exhibit for a projected slide.",
+      "split": "validation",
+      "should_trigger": true,
+      "workspace_files": [
+        {
+          "source": "fixtures/trips.csv",
+          "path": "trips.csv"
+        }
+      ]
+    },
+    {
+      "id": "validation-near-miss",
+      "query": "Implement a new trips API endpoint.",
+      "split": "validation",
+      "should_trigger": false,
+      "workspace_files": [
+        {
+          "source": "fixtures/trips.csv",
+          "path": "trips.csv"
+        }
+      ]
+    }
+  ]
+}

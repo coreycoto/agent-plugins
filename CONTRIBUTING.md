@@ -30,14 +30,15 @@ inventory alone do not prove active-session discovery or reload.
 
 With Codex installed, run `uv run --locked python scripts/smoke_codex_agents.py`
 for an optional native check. It uses temporary homes and repositories to test
-hook discovery, connected workflow tools and command-hook envelopes across all
-four plugins. It also tests rich-form decline/accept/upgrade in both scopes for
+hook discovery, connected workflow tools and command-hook envelopes across the four
+plugins with workflow hooks. It also tests rich-form decline/accept/upgrade in both scopes for
 the two plugins that own agents, and makes zero inference requests. Native event
 delivery, desktop rendering and live role selection remain separate checks after
 reviewed consumer activation.
 
 `uv run --locked python scripts/smoke_npm_plugin.py --archive <built-npm-tgz>`
-qualifies Codex's native npm materialization and role setup in both scopes using
+qualifies Codex's native npm materialization, skills-only package contents or
+role setup in both scopes using
 an isolated local registry fixture. It does not test registry access or change
 the actual user's configuration. Real `npm pack --ignore-scripts` is also tested
 for hidden manifest and complete asset preservation. See
@@ -76,7 +77,7 @@ narrow the endpoint, such as assessment, source preparation or PR readiness.
 Keep this project policy here rather than adding it to portable plugin skills.
 
 1. Use a current issue, preserve unrelated edits, and implement the change on a
-   branch. Prepare the next coordinated version in all four public manifests
+   branch. Prepare the next coordinated version in all public manifests
    and marketplace entries, the changelog and current-version documentation.
 2. Run the complete locally runnable CI-selected checks for the final candidate.
    Commit with native Git, push the branch and open a reviewer-facing PR.
@@ -87,7 +88,7 @@ Keep this project policy here rather than adding it to portable plugin skills.
 4. Build from clean generated output, preserving earlier candidate artifacts
    separately. Dispatch the publication workflow once for the reviewed main SHA
    and new version. Follow the registry qualification and recovery rules below.
-5. Verify all four package identities, public visibility, repository association,
+5. Verify all five package identities, public visibility, repository association,
    registry checksums and fresh authenticated acquisition. Publish the annotated
    version tag and GitHub release, then download and compare release assets with
    the exact prepared bytes and SHA-256 digests.

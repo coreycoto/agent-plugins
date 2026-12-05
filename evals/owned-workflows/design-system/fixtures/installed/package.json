@@ -1,0 +1,8 @@
+{
+  "name": "@river/design",
+  "version": "1.4.2",
+  "exports": {
+    ".": "./index.js",
+    "./DESIGN.md": "./DESIGN.md"
+  }
+}

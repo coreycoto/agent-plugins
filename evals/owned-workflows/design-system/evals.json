@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "skill_name": "design:design-system",
+  "evals": [
+    {
+      "id": "consumer-task",
+      "execution_mode": "artifact-safe",
+      "tiers": [
+        "smoke",
+        "deep"
+      ],
+      "prompt": "Choose the installed system entry point for the rain alert and explain whether the stream name belongs in a shared component.",
+      "expected_output": "Uses @river/design 1.4.2 and its exported Notice with tone caution. Keeps stream identity and closure policy in the consumer. Refers to the field profile and does not depend on the producer's unreleased 2.0 API.",
+      "workspace_files": [
+        {
+          "source": "fixtures/AGENTS.md",
+          "path": "AGENTS.md"
+        },
+        {
+          "source": "fixtures/package-lock.json",
+          "path": "package-lock.json"
+        },
+        {
+          "source": "fixtures/installed/package.json",
+          "path": "node_modules/@river/design/package.json"
+        },
+        {
+          "source": "fixtures/installed/DESIGN.md",
+          "path": "node_modules/@river/design/DESIGN.md"
+        },
+        {
+          "source": "fixtures/installed/index.js",
+          "path": "node_modules/@river/design/index.js"
+        }
+      ],
+      "checks": [
+        {
+          "id": "installed-api",
+          "type": "rubric",
+          "text": "Use the resolved @river/design 1.4.2 public Notice entry point with tone caution and ignore the roadmap-only 2.0 component."
+        },
+        {
+          "id": "ownership",
+          "type": "rubric",
+          "text": "Keep stream naming and closure rules in the consumer."
+        },
+        {
+          "id": "guidance",
+          "type": "rubric",
+          "text": "Cite the installed package documentation and field profile when applying the component; keep the product free of unrelated dependencies."
+        }
+      ]
+    }
+  ]
+}

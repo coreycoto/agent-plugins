@@ -1,8 +1,16 @@
 # Changelog
 
-## 0.10.9 — Unreleased
+## 0.11.0 — public Design candidate
 
-- Guide independent reviewers toward a self-contained fresh-context brief where
+- Add Design as a separately selectable plugin with six portable skills covering
+  user journeys, interface composition, rendered design critique, shared design
+  systems, information design and accessibility review.
+- Add paired rendered fixtures, unbranded and third-party system scenarios,
+  routing cases and isolated package checks. Design ships without hooks, agents or
+  runtime dependencies. Include its archive in the coordinated GitHub Packages release.
+
+- Include the reviewer guidance prepared for 0.10.9 in this coordinated release.
+  Guide independent reviewers toward a self-contained fresh-context brief where
   supported, and choose agent reuse deliberately for related follow-up and
   distinct assignments. Keep client and isolation limits explicit.
 

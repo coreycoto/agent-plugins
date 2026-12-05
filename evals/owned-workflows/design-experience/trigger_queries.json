@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "skill_name": "design:design-experience",
+  "queries": [
+    {
+      "id": "train-positive",
+      "query": "Map a volunteer's path from collecting a request to confirming delivery, including reconnection. Give the acceptance observation for each risky transition.",
+      "split": "train",
+      "should_trigger": true,
+      "workspace_files": [
+        {
+          "source": "fixtures/operations.md",
+          "path": "operations.md"
+        }
+      ]
+    },
+    {
+      "id": "train-near-miss",
+      "query": "Fix the server's duplicate-receipt constraint.",
+      "split": "train",
+      "should_trigger": false,
+      "workspace_files": [
+        {
+          "source": "fixtures/operations.md",
+          "path": "operations.md"
+        }
+      ]
+    },
+    {
+      "id": "validation-positive",
+      "query": "Shape the handoff and retry journey when a volunteer loses their connection.",
+      "split": "validation",
+      "should_trigger": true,
+      "workspace_files": [
+        {
+          "source": "fixtures/operations.md",
+          "path": "operations.md"
+        }
+      ]
+    },
+    {
+      "id": "validation-near-miss",
+      "query": "Compare database implementations of idempotency.",
+      "split": "validation",
+      "should_trigger": false,
+      "workspace_files": [
+        {
+          "source": "fixtures/operations.md",
+          "path": "operations.md"
+        }
+      ]
+    }
+  ]
+}
