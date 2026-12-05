@@ -40,6 +40,11 @@ Paused, blocked, completed and approval-waiting records suppress automatic
 continuation. A record or nomination cannot grant authority or override the
 latest user instructions.
 
+For shared packages and external dependency updates, follow the
+[dependency rollout guide](references/dependency-rollout.md) before the first
+consumer push. Inventory every affected consumer and perform remediation and
+normal verification together on each complete candidate.
+
 Use native Git worktree isolation when required by the consumer or concurrent
 work. Inspect the starting ref and existing edits; reuse a suitable checkout
 when possible. Preserve unrelated work. Creating isolation does not authorize
