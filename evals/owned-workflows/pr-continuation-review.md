@@ -1,11 +1,11 @@
 # PR continuation and bounded review trials
 
-These eleven synthetic read-only cases exercise existing skills:
+These fourteen synthetic read-only cases exercise existing skills:
 
 | Suite | Procedure | Decisions |
 | --- | --- | --- |
 | `pr-continuation` | `project-management:handoff-work` | Already-solved goal, changed invariant ownership, valid rebase with concurrent remote work, verified human contributor credit |
-| `review-iterations` | `product-development:review-code` | Affected follow-up scope, serious rare defect at the pass limit, resolved review with only optional feedback |
+| `review-iterations` | `product-development:review-code` | Affected follow-up scope, review budget and completion, fresh initial review, useful follow-up reuse, missing context and unavailable client control |
 | `ready-pr-handoff` | `project-management:delivery-lifecycle` | Queued PR without control authority, stale control result, verified open ready PR, local-only endpoint |
 
 The fixtures supply facts and task boundaries, not expected recommendations.
@@ -38,5 +38,17 @@ Its planning check accepts the two Project Management suites, but rejects
 `review-code`'s existing transitive links to package-level license files. Full
 closure staging for that suite remains unavailable in that runner. Preserve the
 supporting content and report this as a harness limitation, not a model failure
-or permission to omit references. Semantic model trials remain unrun for all
-three suites; fixture qualification and planned workspaces do not replace them.
+or permission to omit references. The review suite was trialed with temporary,
+hash-recorded immutable citation substitutions; see
+[reviewer-context results](reviewer-context-results.md). The other two suites'
+semantic model trials remain unrun.
+
+The public [`_review_receipts.py`](_review_receipts.py) helper reduces captured
+command events to bounded workspace facts without forwarding raw output. Root
+`AGENTS.md` state is observed only at grading time; a body in successful output
+is not proof of adherence, and an unobserved body is not proof it was unread.
+The evaluator must independently freeze and verify the instruction closure,
+keep these harness facts separate from scenario facts, and calibrate the judge
+on supported, unsupported and contradicted claims. The private evaluator does
+not yet consume this helper by default; the comparison used an isolated adapted
+runner. See the results for its exact scope and remaining limitations.
