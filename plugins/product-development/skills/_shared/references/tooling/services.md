@@ -6,6 +6,25 @@ capability. Resolve its executable and runtime first; preserve the consumer's
 version requests, install owner and update preferences. These choices also apply
 inside a cloud development VM; do not assume a developer's home paths exist.
 
+## Local service names
+
+When a project needs a new friendly URL, choose the name by where the browser
+runs and how it reaches the service. Follow the project's existing contract.
+
+- For development on the same machine, prefer `<app>.localhost`. Reuse the
+  project's Portless setup when available. Keep worktree-specific names unique.
+  A plain loopback URL with a port is also valid.
+- For a service intentionally shared on the local network through Bonjour or
+  multicast DNS, prefer `<app>.local`. Verify discovery from a second device.
+  Keep public application domains for public deployments.
+- Preserve managed preview hostnames, container service names and isolated
+  test domains such as `.test`. Check what resolves the name before changing
+  host allowlists, redirects or authentication callbacks.
+
+A hostname alone grants no access and provides no certificate trust. Verify the
+intended listener, authentication and HTTPS trust separately. Choosing a name
+does not authorize exposing a service, changing DNS or installing a root CA.
+
 ## Browser evidence
 
 Use browser automation for rendered UI or interaction evidence. Honor the user's
