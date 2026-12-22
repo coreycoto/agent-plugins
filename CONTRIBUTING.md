@@ -145,7 +145,9 @@ exception cannot authorize retries of an upload or ambiguous publication.
 
 ## Role model policy
 
-Edit model IDs and effort profiles in `config/model-policy.toml`. Each publisher
+In `config/model-policy.toml`, use model families such as `luna`, `sol` and
+`astra` as keys. Keep versioned IDs in `[models]` and choose the family and
+reasoning effort for each workload in `[profiles]`. Each publisher
 maps its own role names in `config/role-profiles.toml`. Run
 `python scripts/render_model_policy.py --write` and review the TOML diff.
 Without `--write` the command checks for drift, as does the test suite.
