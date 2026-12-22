@@ -528,3 +528,112 @@ def test_codex_compatibility_package_matches_authored_source(tmp_path: Path) -> 
     assert (package / manifest["hooks"]).is_file()
     mcp = json.loads((package / ".mcp.json").read_bytes())["mcpServers"]["product-development-agents"]
     assert mcp["cwd"] == "." and "${PLUGIN_ROOT}" not in " ".join(mcp["args"])
+
+
+@pytest.fixture
+def shared_updates(tmp_path):
+    home = tmp_path / "codex"
+    home.mkdir()
+    home.joinpath("config.toml").write_text(
+        '[marketplaces.shared]\nsource_type="git"\nsource="https://github.com/coreycoto/agent-plugins.git"\n'
+        '[plugins."product-development@shared"]\nenabled=true\n'
+        '[plugins."project-management@shared"]\nenabled=true\n')
+    peers = []
+    for name in ("product-development", "project-management"):
+        source = PLUGIN.parent / name
+        current = json.loads((source / "plugin.json").read_bytes())["version"]
+        root = home / "plugins/cache/shared" / name / current
+        write_generated(root, projection(source, "portable"))
+        manifest = root / "plugin.json"
+        saved = manifest.read_bytes()
+        manifest.write_text(json.dumps({**json.loads(saved), "version": "0.1.0"}))
+        install(Manager(root, home, tmp_path))
+        manifest.write_bytes(saved)
+        peers.append(Manager(root, home, tmp_path))
+    return peers
+
+
+def group_call(peer, form):
+    return onboard(peer, "batch", {"elicitation": {"form": {}}}, form)
+
+
+def test_group_one_preview_and_one_restart(shared_updates):
+    leader, follower = shared_updates
+    def no_prompt(*_):
+        pytest.fail("duplicate prompt")
+
+    assert group_call(follower, no_prompt)["result"] == "coordinated"
+    forms = []
+
+    def approve(method, form):
+        forms.append(form)
+        assert method == "elicitation/create"
+        for peer in shared_updates:
+            assert str(peer.target("user")) in form["message"]
+            assert peer.roles[0]["name"] in form["message"]
+            assert peer.version in form["message"]
+        assert form["requestedSchema"]["properties"]["confirm"]["default"] is False
+        return {"action": "accept", "content": {"confirm": True}}
+
+    result = group_call(leader, approve)
+    assert len(forms) == 1 and result["restartRequired"]
+    for peer in shared_updates:
+        assert peer.plugin in result["summary"]
+        assert group_call(peer, no_prompt)["result"] == "registered"
+        assert len(list((peer.state_dir() / "backups").iterdir())) == 1
+
+
+@pytest.mark.parametrize("answer", [
+    {"action": "cancel"}, {"action": "decline"}, {"action": "accept", "content": {"confirm": 1}},
+    {"action": "accept", "content": {"confirm": True, "scope": "project"}},
+])
+def test_group_requires_exact_native_consent(shared_updates, answer):
+    assert group_call(shared_updates[0], lambda *_: answer)["result"] == "deferred"
+    assert all(peer.plans()["user"]["state"] == "upgrade_available" for peer in shared_updates)
+
+
+def test_group_rechecks_entire_selection_before_writing(shared_updates):
+    leader, follower = shared_updates
+
+    def change_config(*_):
+        (leader.home / "config.toml").write_text("")
+        return {"action": "accept", "content": {"confirm": True}}
+
+    with pytest.raises(AgentError, match="changed during review"):
+        group_call(leader, change_config)
+    assert all(peer.plans()["user"]["installedVersion"] == "0.1.0" for peer in shared_updates)
+
+
+@pytest.mark.parametrize("reason", ["disabled", "edited", "ambiguous", "other-repo", "other-installer"])
+def test_group_skips_ineligible_peers(shared_updates, reason):
+    leader, follower = shared_updates
+    config = leader.home / "config.toml"
+    if reason == "disabled":
+        config.write_text(config.read_text().replace("management@shared\"]\nenabled=true", "management@shared\"]\nenabled=false"))
+    elif reason == "edited":
+        (follower.target("user") / ".gitignore").write_text("local")
+    elif reason == "ambiguous":
+        (follower.root.parent / "0.0.1").mkdir()
+    elif reason == "other-repo":
+        config.write_text(config.read_text().replace("agent-plugins.git", "unexpected.git"))
+    else:
+        (follower.root / "com.openai/codex_agents/server.py").write_text("raise AssertionError")
+    assert install(leader)["result"] == "upgraded"
+    assert follower.snapshot(follower.target("user"))["state"] != "ready"
+
+
+def test_group_partial_stop_names_verified_and_failed_plugins(shared_updates, monkeypatch):
+    leader, follower = shared_updates
+    apply = Manager.apply
+
+    def fail_last(self, *args):
+        if self.plugin == leader.plugin:
+            raise AgentError("locked")
+        return apply(self, *args)
+
+    monkeypatch.setattr(Manager, "apply", fail_last)
+    result = group_call(leader, lambda *_: {"action": "accept", "content": {"confirm": True}})
+    assert result["result"] == "partial" and "restartRequired" not in result
+    assert follower.plugin in result["summary"] and leader.plugin in result["summary"]
+    assert follower.plans()["user"]["state"] == "ready"
+    assert leader.plans()["user"]["state"] == "upgrade_available"

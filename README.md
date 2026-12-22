@@ -12,7 +12,7 @@ live under `extensions.com.openai` and files under `com.openai/`.
 | Communication | Agent collaboration, explanatory prose and editing |
 | [Design](plugins/design/README.md) | Journeys, interfaces, rendered critique, design systems, information design and accessibility |
 
-The 0.12.0 source candidate contains 42 public skills across five independently selectable
+The 0.13.0 source candidate contains 42 public skills across five independently selectable
 packages, including 19 Product Development skills. See
 [engineering judgment and verification](docs/engineering-judgment.md),
 [workflow selection and migration](docs/owned-workflows.md),
@@ -22,7 +22,7 @@ and the [skills-only local trial](docs/owned-workflows.md#skills-only-local-cand
 Communication and Project Management also provide
 [public release writing and draft safeguards](docs/release-safeguards.md), with
 an inert command-review template and a bounded enforcement assessment.
-The five public package manifests use version 0.12.0. See [release notes](CHANGELOG.md)
+The five public package manifests use version 0.13.0. See [release notes](CHANGELOG.md)
 for the owned-workflow migration. Plugin versions are separate from manifest
 specification 1.0.0. Verify registry availability and installed contents when upgrading.
 
@@ -56,7 +56,7 @@ client metadata and author checks. Plugins with custom agents bundle a
 local Python Codex onboarding adapter; GitHub workflow execution stays in gh-steward.
 
 Product Development's bundled `SessionStart` hook announces six purpose-specific
-Luna, Sol 6.1 and Astra roles and checks installation/upgrade state. Its native
+Luna, Sol and Astra roles and checks installation/upgrade state. Its native
 MCP form offers shared-user or project installation with ownership checks.
 Generated files and live session usability are reported separately. See the
 [Codex role extension](plugins/product-development/README.md#codex-role-extension)
@@ -98,3 +98,12 @@ task or consumer repository. Installation grants no external mutation authority.
 Owned content is MIT licensed. Adapted techniques retain immutable source lineage
 and authors' license notices. See [CONTRIBUTING.md](CONTRIBUTING.md) for offline
 package checks and explicit legacy compatibility checks.
+
+## Coordinated role upgrades
+
+After updating compatible plugins, open a fresh Codex session. The first eligible
+plugin in alphabetical order offers one native form for existing shared roles.
+You can also use its Setup action. Review any pending hooks separately. Restart
+Codex once after all updates verify. First installs and project roles use
+individual Setup. Each plugin retains its own backups. If an update fails,
+check the reported plugin before continuing. Completed updates stay in place.

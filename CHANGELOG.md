@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.0 — Coordinated role upgrades
+
+Product Development and Project Management can now present one Codex form for pending shared role updates. Review each plugin’s versions, destination, models and sandbox defaults. Accept the group to back up and verify each plugin, or decline to leave the roles unchanged.
+
+Update the plugins together and start a fresh Codex session. If the startup hooks are unavailable, use Setup on the plugin named in the prompt. Restart Codex once after all updates verify.
+
+Grouping requires enabled Git marketplace plugins with matching installers, an unambiguous cached version and existing user-level roles. First installs and project roles keep their individual Setup flow. If an update fails, earlier verified updates remain in place. Resolve the reported issue before restarting.
+
 ## 0.12.0 — Shared model profiles
 
 - Engineering and review roles use GPT-6.2 Sol. Architecture advice uses GPT-6.3 Astra at high effort. Mechanical transformations and release preparation use medium effort.
