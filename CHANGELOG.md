@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.1 — Local service names and dependency updates
+
+- Product Development now recommends `<app>.localhost` for same-machine development
+  and `<app>.local` for services intentionally shared through Bonjour. Existing
+  managed previews and container names keep their own conventions.
+- Project Management now guides dependency updates through consumer verification,
+  including checks that downstream applications use the intended release.
+
 ## 0.11.0 — public Design candidate
 
 - Add Design as a separately selectable plugin with six portable skills covering
