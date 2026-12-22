@@ -1,11 +1,11 @@
 [models]
-light = "gpt-6-luna"
-standard = "gpt-6.2-sol"
-architecture = "gpt-6.3-astra"
+luna = "gpt-6-luna"
+sol = "gpt-6.2-sol"
+astra = "gpt-6.3-astra"
 
 [profiles]
-exploration = { model = "light", effort = "high" }
-mechanical = { model = "light", effort = "medium" }
-engineering = { model = "standard", effort = "high" }
-preparation = { model = "standard", effort = "medium" }
-escalation = { model = "architecture", effort = "high" }
+exploration = { model = "luna", effort = "high" }
+mechanical = { model = "luna", effort = "medium" }
+engineering = { model = "sol", effort = "high" }
+preparation = { model = "sol", effort = "medium" }
+escalation = { model = "astra", effort = "high" }
