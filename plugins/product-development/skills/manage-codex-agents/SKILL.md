@@ -54,6 +54,14 @@ separate read-only sandbox; distinguish read-only work from write enforcement.
 The bundled `SubagentStart` hook records actual native role selection; report
 which roles have been observed and which remain unverified.
 
+Compatible enabled plugins group pending shared upgrades in one native form.
+If onboarding returns `coordinated`, use the named plugin's Setup once in
+this session. Verify the status of each listed plugin before requesting a
+single restart. For a partial failure, preserve completed upgrades and backups,
+identify the stopped plugin and resolve the issue before continuing. Keep
+first installs, project scope and hook review separate. If the running tools
+are stale after a plugin update, open a fresh session before restarting.
+
 When installation is missing or outdated, call `codex_agents_onboard` with the
 current directory and session id. It previews owned files, scope and version,
 then requests consent using Codex's rich MCP form when available. A declined,
