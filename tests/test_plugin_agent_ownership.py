@@ -90,15 +90,15 @@ def test_every_owned_role_matches_native_receipt_hook_and_generated_package(tmp_
 def test_pm_owned_model_and_write_contracts() -> None:
     source = ROOT / "plugins/project-management/com.openai/agents"
     expected = {
-        "pm_dependency_maintainer": ("gpt-6.1-sol", "workspace-write"),
+        "pm_dependency_maintainer": ("gpt-6.2-sol", "workspace-write"),
         "pm_documentation_steward": ("gpt-6-luna", "workspace-write"),
-        "pm_governance_auditor": ("gpt-6.1-sol", "read-only"),
-        "pm_merge_reviewer": ("gpt-6.1-sol", "read-only"),
-        "pm_release_preparer": ("gpt-6.1-sol", "workspace-write"),
+        "pm_governance_auditor": ("gpt-6.2-sol", "read-only"),
+        "pm_merge_reviewer": ("gpt-6.2-sol", "read-only"),
+        "pm_release_preparer": ("gpt-6.2-sol", "workspace-write"),
     }
     for name, (model, sandbox) in expected.items():
         role = tomllib.loads((source / (name + ".toml")).read_text())
-        assert (role["model"], role["model_reasoning_effort"], role["sandbox_mode"]) == (model, "high", sandbox)
+        assert (role["model"], role["model_reasoning_effort"], role["sandbox_mode"]) == (model, "medium" if name == "pm_release_preparer" else "high", sandbox)
         assert "$project-management:" in role["developer_instructions"]
         assert "pd_" not in role["developer_instructions"]
         assert "parent's live permissions" in role["developer_instructions"]

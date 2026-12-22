@@ -298,11 +298,11 @@ def test_purpose_specific_routing_has_expected_models_and_defaults(manager: Mana
     assert {role["name"]: (role["model"], role["effort"], role["sandboxMode"])
             for role in manager.roles} == {
         "pd_explorer": ("gpt-6-luna", "high", "read-only"),
-        "pd_reviewer": ("gpt-6.1-sol", "high", "read-only"),
-        "pd_implementer": ("gpt-6.1-sol", "high", "workspace-write"),
-        "pd_diagnostician": ("gpt-6.1-sol", "high", "workspace-write"),
-        "pd_transformer": ("gpt-6-luna", "high", "workspace-write"),
-        "pd_architecture_adviser": ("gpt-6-astra", "medium", "read-only"),
+        "pd_reviewer": ("gpt-6.2-sol", "high", "read-only"),
+        "pd_implementer": ("gpt-6.2-sol", "high", "workspace-write"),
+        "pd_diagnostician": ("gpt-6.2-sol", "high", "workspace-write"),
+        "pd_transformer": ("gpt-6-luna", "medium", "workspace-write"),
+        "pd_architecture_adviser": ("gpt-6.3-astra", "high", "read-only"),
     }
 
 

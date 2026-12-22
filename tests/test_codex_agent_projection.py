@@ -23,10 +23,10 @@ def test_overlay_preserves_shared_model_and_local_task_contract(tmp_path: Path) 
     writer = tomllib.loads(files["bounded_implementation.toml"].decode())
     reviewer = tomllib.loads(files["pr-review-guard.toml"].decode())
     assert writer["name"] == "bounded_implementation"
-    assert writer["model"] == "gpt-6.1-sol" and writer["sandbox_mode"] == "workspace-write"
+    assert writer["model"] == "gpt-6.2-sol" and writer["sandbox_mode"] == "workspace-write"
     assert project["roles"]["bounded_implementation"]["appendInstructions"] in writer["developer_instructions"]
     assert "explicit file ownership" in writer["description"]
-    assert reviewer["model"] == "gpt-6.1-sol" and reviewer["sandbox_mode"] == "read-only"
+    assert reviewer["model"] == "gpt-6.2-sol" and reviewer["sandbox_mode"] == "read-only"
     assert json.loads(files[RECEIPT.format(plugin="product-development")])["sourceRevision"] == project["sourceRevision"]
     assert files == projection(project)
     write_new(tmp_path, files)
@@ -65,7 +65,7 @@ def test_readable_multiline_instructions_round_trip_without_field_injection(inst
     role = tomllib.loads(rendered)
     source = tomllib.loads((Path(__file__).parents[1] / "plugins/product-development/com.openai/agents/pd_implementer.toml").read_text())
     assert role["developer_instructions"] == source["developer_instructions"] + "\nProject instructions:\n" + instructions
-    assert role["model"] == "gpt-6.1-sol" and role["name"] == "bounded_implementation"
+    assert role["model"] == "gpt-6.2-sol" and role["name"] == "bounded_implementation"
     assert 'developer_instructions = """\n' in rendered
 
 
