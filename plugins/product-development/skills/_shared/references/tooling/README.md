@@ -8,7 +8,7 @@ verification needs a tool choice. Load only the relevant topic:
 | Search contents, discover paths or select candidates | [Search and navigation](search.md) |
 | Resolve runtimes, package managers or locked environments | [Runtimes and dependencies](runtimes.md) |
 | Scan secrets, validate shell scripts or retrieve LFS content | [Repository checks](checks.md) |
-| Inspect a browser, monorepo graph, deployment or database branch | [Browser and service tools](services.md) |
+| Choose local service names or inspect a browser, monorepo graph, deployment or database branch | [Browser and service tools](services.md) |
 | Use Clerk, Stripe or Cloudflare specialist skills and official guidance | [Vendor-owned platform guidance](providers.md) |
 
 Read the consumer's scripts, manifests, lockfiles and environment setup first.
