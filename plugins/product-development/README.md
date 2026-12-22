@@ -81,11 +81,11 @@ version with qualified native portable-hook support can retire this projection.
 | Role | Model and effort | Use |
 | --- | --- | --- |
 | `pd_explorer` | GPT-6 Luna, high | Focused exploration and evidence gathering |
-| `pd_reviewer` | GPT-6.1 Sol, high | Correctness, regressions and missing test coverage |
-| `pd_implementer` | GPT-6.1 Sol, high | Assigned implementation from an accepted plan |
-| `pd_diagnostician` | GPT-6.1 Sol, high | Root cause and the smallest decisive next experiment |
-| `pd_transformer` | GPT-6 Luna, high | Explicit mechanical edits with deterministic validation |
-| `pd_architecture_adviser` | GPT-6 Astra, medium | Explicit escalation for difficult architecture decisions |
+| `pd_reviewer` | GPT-6.2 Sol, high | Correctness, regressions and missing test coverage |
+| `pd_implementer` | GPT-6.2 Sol, high | Assigned implementation from an accepted plan |
+| `pd_diagnostician` | GPT-6.2 Sol, high | Root cause and the smallest decisive next experiment |
+| `pd_transformer` | GPT-6 Luna, medium | Explicit mechanical edits with deterministic validation |
+| `pd_architecture_adviser` | GPT-6.3 Astra, high | Explicit escalation for difficult architecture decisions |
 
 Explorer, reviewer and architecture adviser declare `sandbox_mode = "read-only"`.
 Implementer, diagnostician and transformer declare `sandbox_mode = "workspace-write"`.
@@ -95,8 +95,7 @@ These are purpose-specific defaults. Codex reapplies the parent's live permissio
 spawns a child, so those settings can override the role's sandbox default.
 Verify the effective runtime permissions before claiming a separate read-only
 sandbox. Repository guidance, permissions and delegation authority remain with
-the task. Model routing belongs to each purpose-specific
-agent, not a parent-session profile. Installing the plugin does not opt into
+the task. The publisher renders each role’s model and reasoning effort from shared profiles. Installing the plugin does not opt into
 automatic delegation, grant provider access, or change the parent model.
 
 For existing repository roles and committed CI/cloud configuration, use the

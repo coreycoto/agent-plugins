@@ -71,11 +71,11 @@ not reload an active chat. Cloud discovery remains unverified.
 
 | Agent | Model / effort | Task |
 | --- | --- | --- |
-| `pm_dependency_maintainer` | GPT-6.1 Sol / high | Accepted manifest and lockfile changes with compatibility evidence |
+| `pm_dependency_maintainer` | GPT-6.2 Sol / high | Accepted manifest and lockfile changes with compatibility evidence |
 | `pm_documentation_steward` | GPT-6 Luna / high | Accepted taxonomy, documentation and link maintenance |
-| `pm_governance_auditor` | GPT-6.1 Sol / high | Read-only policy and record audit |
-| `pm_merge_reviewer` | GPT-6.1 Sol / high | Read-only exact-candidate merge readiness |
-| `pm_release_preparer` | GPT-6.1 Sol / high | Assigned local release preparation and artifact evidence |
+| `pm_governance_auditor` | GPT-6.2 Sol / high | Read-only policy and record audit |
+| `pm_merge_reviewer` | GPT-6.2 Sol / high | Read-only exact-candidate merge readiness |
+| `pm_release_preparer` | GPT-6.2 Sol / medium | Assigned local release preparation and artifact evidence |
 
 The parent owns policy decisions, GitHub writes, merges and publication.
 Write roles edit only assigned local files. All roles inherit live chat

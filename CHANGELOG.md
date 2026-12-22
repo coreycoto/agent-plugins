@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 — Shared model profiles
+
+- Engineering and review roles use GPT-6.2 Sol. Architecture advice uses GPT-6.3 Astra at high effort. Mechanical transformations and release preparation use medium effort.
+- Existing users can upgrade role files through plugin Setup and reload Codex once after accepting all updates. Check model availability before adopting the new routes.
+
 ## 0.11.1 — Local service names and dependency updates
 
 - Product Development now recommends `<app>.localhost` for same-machine development

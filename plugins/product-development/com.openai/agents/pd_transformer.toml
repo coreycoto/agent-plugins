@@ -1,7 +1,7 @@
 name = "pd_transformer"
 description = "Mechanical transformer for explicit repeatable edits with a deterministic success condition."
 model = "gpt-6-luna"
-model_reasoning_effort = "high"
+model_reasoning_effort = "medium"
 sandbox_mode = "workspace-write"
 developer_instructions = """
 Use product-development:phased-refactor when its procedure fits the assigned task. The parent supplies the current packaged skill or its path; load supporting references only as needed. This binding does not expand the assigned scope or require another role.

@@ -142,3 +142,15 @@ verifies its failed CI lookup, skipped build and never-started publication job.
 It also requires unchanged package inputs from that run's source. Any additional
 same-version dispatch or attempted publication restores the normal hold. This
 exception cannot authorize retries of an upload or ambiguous publication.
+
+## Role model policy
+
+Edit model IDs and effort profiles in `config/model-policy.toml`. Each publisher
+maps its own role names in `config/role-profiles.toml`. Run
+`python scripts/render_model_policy.py --write` and review the TOML diff.
+Without `--write` the command checks for drift, as does the test suite.
+For another publisher, use this script from its pinned public revision with
+`--repo-root PATH`. Published plugins carry their resolved role files and
+need no network access to read the policy. Keep instructions, permissions and
+sandbox modes in their owning roles. Update the role tables and routing
+contract tests when intentionally changing assignments.
